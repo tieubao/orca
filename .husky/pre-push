@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# husky hides a global core.hooksPath: run its default-branch guard when there is one.
+hook="$(git config --global --type=path core.hooksPath 2>/dev/null || true)/pre-push"
+if [ -x "$hook" ] && grep -q '^# guard: default-branch-push ' "$hook"; then
+  exec "$hook" "$@"
+fi
